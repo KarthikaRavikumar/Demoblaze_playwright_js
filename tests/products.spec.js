@@ -1,5 +1,5 @@
 import { test, expect } from '../fixtures/fixtures.js';
-import { ProductPage } from '../pages/ProductPage';
+import ProductPage from '../pages/ProductPage.js';
 
 test('PROD_01', async ({ page, navigate}) => {
   const productPage = new ProductPage(page);
@@ -10,9 +10,10 @@ test('PROD_01', async ({ page, navigate}) => {
   const num = Math.floor(Math.random() * 9) + 1;
   await productPage.clickrandomProduct(num);
 
-  await expect(productPage.getProductName()).toBeVisible();
-  await expect(productPage.getProductPrice()).toBeVisible();
-  await expect(productPage.getProductDescription()).toBeVisible();
+  // productPage exposes locators for visibility checks
+  await expect(productPage.productName).toBeVisible();
+  await expect(productPage.productPrice).toBeVisible();
+  await expect(productPage.productDescription).toBeVisible();
 });
 
 test('PROD_02', async ({ page, navigate}) =>{
@@ -25,8 +26,8 @@ test('PROD_02', async ({ page, navigate}) =>{
   await productPage.clickrandomProduct(num);
   await page.waitForTimeout(5000);
 
-  expect(await productPage.getdwidth()).toBe('400'); 
-  expect(await productPage.getheight()).toBe('280');
+  expect(await productPage.getWidth()).toBe('400'); 
+  expect(await productPage.getHeight()).toBe('280');
 });
 
 test('PROD_03', async ({ page }) => {

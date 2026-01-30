@@ -10,8 +10,6 @@ test('AUTH_03', async ({ page, navigate}) => {
 
   await loginpage.login('pavanol','test@123');
 
-  await 
-
   await expect(page.locator('#nameofuser')).toHaveText('Welcome pavanol');
 
 });

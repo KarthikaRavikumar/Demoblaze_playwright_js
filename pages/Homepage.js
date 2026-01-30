@@ -23,6 +23,10 @@ export class HomePage {
   async navigateToCart(){
     await this.cartLink.waitFor({ state: 'visible' });
     await this.cartLink.click();
+    // Wait for cart table body to be attached to the DOM so callers can assert on rows.
+    // Some browsers/apps render an empty tbody that is hidden; waiting for 'attached'
+    // avoids spurious visibility timeouts while still ensuring the cart container exists.
+    await this.page.locator('#tbodyid').waitFor({ state: 'attached', timeout: 10000 });
   }
   async clickPhones(){
     await this.Phones.waitFor({ state: 'visible' });

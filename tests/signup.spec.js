@@ -22,7 +22,7 @@ test('AUTH_01', async ({ page, randomEmail, randomString, navigate }) => {
 
   page.once('dialog', async dialog => {
   expect(dialog.message()).toContain('This user already exist.');
-  await dialog.accept(); // MUST be fast  
+  await dialog.accept();   
 });
     
 });

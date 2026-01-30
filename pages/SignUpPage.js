@@ -1,4 +1,4 @@
-import { HomePage } from "./Homepage";
+import { HomePage } from "./Homepage.js";
 
 export class SignUpPage extends HomePage {
   constructor(page) {
@@ -17,9 +17,16 @@ export class SignUpPage extends HomePage {
     await this.username.fill(email);
     await this.password.fill(password);
 
+    // Click sign up and accept any dialog that appears. Some environments show an alert
+    // instead of a network response, so wait for dialog in parallel with the click.
     await Promise.all([
-      this.page.waitForResponse(/.*signup.*/),
-      this.signUpBtn.click()
+      this.page.waitForEvent('dialog', { timeout: 3000 }).then(async dialog => {
+        try { await dialog.accept(); } catch (e) { /* ignore */ }
+      }).catch(() => null),
+      this.signUpBtn.click(),
     ]);
+
+    // small pause to allow UI to update
+    await this.page.waitForTimeout(300);
   }
 }

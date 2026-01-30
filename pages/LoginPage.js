@@ -16,11 +16,9 @@ export class LoginPage {
 
     await this.username.fill(email);
     await this.password.fill(password);
-
-    await Promise.all([
-      this.page.waitForResponse(/.*login.*/),
-      this.loginBtn.click()
-    ]);
+    // Click the login button and let the test handle dialogs or DOM assertions.
+    // The site may not emit a network request on login, so don't wait for a response here.
+    await this.loginBtn.click();
   }
 }
 
